@@ -1,0 +1,20 @@
+======================================================================
+MPCE-Net v1 - Experiment Summary
+======================================================================
+
+📋 Configuration:
+  Model: K=8, T=40
+  Training: LR=0.0001, λ_hit=0.1, λ_div=0.01
+
+📊 Evaluation Results:
+  Accuracy: 0.962
+  Confidence: 0.565
+
+⏱️ MPCE Metrics:
+  Mean Hit-time: 1.47
+  Hit Rate: 96.3%
+  Mean Coalition Size: 16.9
+  Coalition Overlap: 0.427
+
+✅ Status: Success
+======================================================================

@@ -1,0 +1,85 @@
+{
+  "success": false,
+  "error": "MetricsCalculator.compute_classification_metrics() got an unexpected keyword argument 'y_proba'",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/MPCE/models/MPCE/main.py\", line 568, in main\n    evaluation_results = run_evaluation(model, test_loader, config)\n  File \"/workspace/MPCE/models/MPCE/main.py\", line 349, in run_evaluation\n    evaluation_results = evaluator.evaluate(test_loader)\n  File \"/workspace/MPCE/models/MPCE/src/eval/evaluator.py\", line 64, in evaluate\n    return self._evaluate_internal(\n  File \"/workspace/MPCE/models/MPCE/src/eval/evaluator.py\", line 173, in _evaluate_internal\n    evaluation_results = self.compile_results(\n  File \"/workspace/MPCE/models/MPCE/src/eval/evaluator.py\", line 451, in compile_results\n    classification_metrics = compute_classification_metrics(\n  File \"/workspace/MPCE/models/MPCE/src/core/metrics.py\", line 474, in compute_classification_metrics\n    return _global_calculator.compute_classification_metrics(*args, **kwargs)\nTypeError: MetricsCalculator.compute_classification_metrics() got an unexpected keyword argument 'y_proba'\n",
+  "config": {
+    "experiment": {
+      "name": "mpce_v1_baseline",
+      "version": "1.0.0",
+      "description": "MPCE-Net v1 baseline implementation",
+      "output_dir": "/workspace/MPCE/models/MPCE/configs/outputs",
+      "seed": 42,
+      "device": "auto"
+    },
+    "data": {
+      "format": "network_traffic",
+      "base_path": "data/datasets/cicids2017/processed",
+      "trace_id": 0,
+      "input_dim": 76,
+      "num_classes": 15,
+      "batch_size": 512,
+      "preprocessing": {
+        "normalization": "minmax",
+        "handle_missing": "median"
+      }
+    },
+    "model": {
+      "name": "mpce_net",
+      "K": 8,
+      "T": 40,
+      "selector": {
+        "hidden_size": 32,
+        "num_layers": 5,
+        "dropout": 0.1,
+        "activation": "gelu",
+        "normalization": "layer_norm"
+      },
+      "backbone": {
+        "hidden_size": 64,
+        "num_layers": 6,
+        "dropout": 0.1,
+        "activation": "gelu",
+        "normalization": "layer_norm"
+      },
+      "subset_builder": {
+        "method": "st_topk",
+        "n_t_schedule": "linear",
+        "tau": 1.0
+      }
+    },
+    "training": {
+      "optimizer": "adamw",
+      "learning_rate": 0.0001,
+      "weight_decay": 1e-05,
+      "scheduler": "cosine",
+      "max_epochs": 1000,
+      "gradient_clip_norm": 1.0,
+      "use_amp": false,
+      "delta": 1.0,
+      "lambda_hit": 0.1,
+      "lambda_div": 0.01,
+      "w_t_type": "exp",
+      "w_t_beta": 0.1,
+      "div_type": "jaccard"
+    },
+    "evaluation": {
+      "ensemble_mode": "soft_reforward",
+      "metrics": [
+        "accuracy",
+        "f1_score"
+      ],
+      "track_memory": true,
+      "track_inference_time": true,
+      "verification": {
+        "enabled": true,
+        "sample_n": 500
+      }
+    },
+    "logging": {
+      "level": "INFO",
+      "log_every": 5,
+      "save_every": 10
+    },
+    "device": "auto"
+  }
+}

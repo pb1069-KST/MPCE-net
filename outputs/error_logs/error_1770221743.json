@@ -1,0 +1,84 @@
+{
+  "success": false,
+  "error": "Expected a torch.device with a specified index or an integer, but got:cuda",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/MPCE/models/MPCE/main.py\", line 513, in main\n    device = setup_device(config.get(\"device\", \"auto\"))\n  File \"/workspace/MPCE/models/MPCE/src/core/device.py\", line 135, in setup_device\n    torch.cuda.set_device(device)\n  File \"/opt/conda/lib/python3.10/site-packages/torch/cuda/__init__.py\", line 402, in set_device\n    device = _get_device_index(device)\n  File \"/opt/conda/lib/python3.10/site-packages/torch/cuda/_utils.py\", line 39, in _get_device_index\n    return _torch_get_device_index(device, optional, allow_cpu)\n  File \"/opt/conda/lib/python3.10/site-packages/torch/_utils.py\", line 787, in _get_device_index\n    raise ValueError(\nValueError: Expected a torch.device with a specified index or an integer, but got:cuda\n",
+  "config": {
+    "experiment": {
+      "name": "mpce_v1_baseline",
+      "version": "1.0.0",
+      "description": "MPCE-Net v1 baseline implementation",
+      "output_dir": "/workspace/MPCE/models/MPCE/configs/outputs",
+      "seed": 42,
+      "device": "cuda:0"
+    },
+    "data": {
+      "input_dim": 76,
+      "num_classes": 2,
+      "format": "dummy",
+      "batch_size": 64,
+      "num_workers": 0,
+      "preprocessing": {
+        "normalization": "minmax",
+        "handle_missing": "mean"
+      }
+    },
+    "model": {
+      "name": "mpce_net",
+      "K": 4,
+      "T": 8,
+      "selector": {
+        "hidden_size": 32,
+        "num_layers": 5,
+        "dropout": 0.1,
+        "activation": "gelu",
+        "normalization": "layer_norm"
+      },
+      "backbone": {
+        "hidden_size": 64,
+        "num_layers": 6,
+        "dropout": 0.1,
+        "activation": "gelu",
+        "normalization": "layer_norm"
+      },
+      "subset_builder": {
+        "method": "st_topk",
+        "n_t_schedule": "linear",
+        "tau": 1.0
+      }
+    },
+    "training": {
+      "optimizer": "adamw",
+      "learning_rate": 0.0001,
+      "weight_decay": 1e-05,
+      "scheduler": "cosine",
+      "max_epochs": 10,
+      "gradient_clip_norm": 1.0,
+      "use_amp": false,
+      "delta": 1.0,
+      "lambda_hit": 0.1,
+      "lambda_div": 0.01,
+      "w_t_type": "exp",
+      "w_t_beta": 0.1,
+      "div_type": "jaccard"
+    },
+    "evaluation": {
+      "ensemble_mode": "hard",
+      "metrics": [
+        "accuracy",
+        "f1_score"
+      ],
+      "track_memory": true,
+      "track_inference_time": true,
+      "verification": {
+        "enabled": true,
+        "sample_n": 50
+      }
+    },
+    "logging": {
+      "level": "INFO",
+      "log_every": 5,
+      "save_every": 10
+    },
+    "device": "auto"
+  }
+}

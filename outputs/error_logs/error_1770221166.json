@@ -1,0 +1,24 @@
+{
+  "success": false,
+  "error": "Expected a torch.device with a specified index or an integer, but got:cuda",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/MPCE/models/MPCE/main.py\", line 513, in main\n    device = setup_device(config.get(\"device\", \"auto\"))\n  File \"/workspace/MPCE/models/MPCE/src/core/device.py\", line 135, in setup_device\n    torch.cuda.set_device(device)\n  File \"/opt/conda/lib/python3.10/site-packages/torch/cuda/__init__.py\", line 402, in set_device\n    device = _get_device_index(device)\n  File \"/opt/conda/lib/python3.10/site-packages/torch/cuda/_utils.py\", line 39, in _get_device_index\n    return _torch_get_device_index(device, optional, allow_cpu)\n  File \"/opt/conda/lib/python3.10/site-packages/torch/_utils.py\", line 787, in _get_device_index\n    raise ValueError(\nValueError: Expected a torch.device with a specified index or an integer, but got:cuda\n",
+  "config": {
+    "experiment": {
+      "name": "test",
+      "seed": 42
+    },
+    "model": {
+      "K": 4,
+      "T": 8
+    },
+    "data": {
+      "input_dim": 76,
+      "num_classes": 2,
+      "format": "dummy"
+    },
+    "training": {
+      "max_epochs": 10
+    },
+    "device": "auto"
+  }
+}

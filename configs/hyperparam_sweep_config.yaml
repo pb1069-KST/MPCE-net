@@ -1,0 +1,74 @@
+# MPCE-Net Hyperparameter Sweep Configuration (Fixed)
+# 대규모 파라미터 최적화 실험 설정 (num_classes 문제 수정)
+
+experiment_name: "mpce_hyperparameter_optimization_fixed"
+description: "MPCE-Net v1 large-scale hyperparameter optimization (num_classes fixed)"
+output_dir: "outputs/hyperparam_sweep"
+max_experiments: null # null = 모든 조합, 숫자 = 제한
+
+# 최적화할 하이퍼파라미터들
+parameters:
+  # === 1순위: 핵심 MPCE 파라미터 (성능 최대 영향) ===
+  model.K: [2, 4, 8] # 관점 수
+  model.T: [2, 4, 8, 16] # 단계 수
+  training.lambda_hit: [0.01, 0.1, 0.2, 0.5] # Hit 손실 가중치
+  training.lambda_div: [0.001, 0.01, 0.1] # 다양성 손실 가중치
+  training.delta: [0.5, 0.8, 1.0, 1.5, 2.0] # Hit-time 임계값
+
+  # === 2순위: 아키텍처 최적화 ===
+  model.selector.hidden_size: [32] # Selector 히든 사이즈
+  model.backbone.hidden_size: [64] # Backbone 히든 사이즈
+  training.learning_rate: ["1e-4"] # 학습률
+
+  # === 3순위: 세부 조정 ===
+  training.w_t_type: ["exp"] # Hit-time 가중치 타입
+  training.div_type: ["entropy"] # 다양성 손실 타입
+  evaluation.ensemble_mode: ["hard"] # 앙상블 모드
+
+  # === 4순위: 네트워크 구조 ===
+  model.selector.num_layers: [3, 4] # Selector 레이어 수
+  model.backbone.num_layers: [4, 5] # Backbone 레이어 수
+
+# 고정 파라미터 (모든 실험에서 동일하게 적용)
+fixed_parameters:
+  # ✅ 데이터셋 설정 수정
+  data.num_classes: 15 # CIC-IDS 2017 데이터셋의 실제 클래스 수
+  data.input_dim: 76 # 특징 수
+  data.format: "network_traffic" # 데이터 형식
+
+  # 학습 설정
+  training.max_epochs: 100 # 에포크 100으로 고정
+  training.early_stopping: false # 조기 종료 비활성화
+  training.save_every: 25 # 25 에포크마다 체크포인트 저장
+  data.batch_size: 512 # 배치 사이즈 고정
+  experiment.seed: 42 # 시드 고정
+
+  # 평가 설정
+  evaluation.verification.enabled: false # 검증 비활성화 (시간 절약)
+  evaluation.track_memory: false # 메모리 추적 비활성화
+  evaluation.track_inference_time: false # 추론시간 추적 비활성화
+
+# 실험 실행 설정
+execution:
+  timeout_minutes: 150 # 100 에포크를 고려한 타임아웃 증가
+  retry_failed: false # 실패한 실험 재시도 여부
+  save_checkpoints: false # 체크포인트 저장 (용량 절약)
+  fast_mode: false # 전체 학습을 위해 false
+
+# 결과 분석 설정
+analysis:
+  primary_metric: "accuracy" # 주요 최적화 메트릭
+  secondary_metrics: # 보조 메트릭들
+    - "f1_score"
+    - "mean_hit_time"
+    - "mean_coalition_size"
+
+  # 성능 임계값 (이 이하는 실패로 간주)
+  performance_thresholds:
+    min_accuracy: 0.3
+    max_hit_time: 20.0
+
+# GPU 사용량 최적화
+resource_management:
+  memory_cleanup: true # 실험 간 메모리 정리
+  gpu_warmup: false # GPU 워밍업 (시간 절약을 위해 비활성화)

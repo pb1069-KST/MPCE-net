@@ -1,0 +1,66 @@
+data:
+  base_path: data/datasets/cicids2017/processed
+  batch_size: 512
+  format: network_traffic
+  input_dim: 76
+  num_classes: 15
+  preprocessing:
+    handle_missing: median
+    normalization: minmax
+  trace_id: 0
+device: auto
+evaluation:
+  ensemble_mode: soft_reforward
+  metrics:
+  - accuracy
+  - f1_score
+  track_inference_time: true
+  track_memory: true
+  verification:
+    enabled: true
+    sample_n: 500
+experiment:
+  description: MPCE-Net v1 baseline implementation
+  device: auto
+  name: mpce_v1_baseline
+  output_dir: /workspace/MPCE/models/MPCE/configs/outputs
+  seed: 42
+  version: 1.0.0
+logging:
+  level: INFO
+  log_every: 5
+  save_every: 10
+model:
+  K: 8
+  T: 40
+  backbone:
+    activation: gelu
+    dropout: 0.1
+    hidden_size: 64
+    normalization: layer_norm
+    num_layers: 6
+  name: mpce_net
+  selector:
+    activation: gelu
+    dropout: 0.1
+    hidden_size: 32
+    normalization: layer_norm
+    num_layers: 5
+  subset_builder:
+    method: st_topk
+    n_t_schedule: linear
+    tau: 1.0
+training:
+  delta: 1.0
+  div_type: jaccard
+  gradient_clip_norm: 1.0
+  lambda_div: 0.01
+  lambda_hit: 0.1
+  learning_rate: 0.0001
+  max_epochs: 1000
+  optimizer: adamw
+  scheduler: cosine
+  use_amp: false
+  w_t_beta: 0.1
+  w_t_type: exp
+  weight_decay: 1.0e-05

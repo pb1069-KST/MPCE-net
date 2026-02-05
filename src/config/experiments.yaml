@@ -1,0 +1,195 @@
+# ==== DATASET CONFIGURATIONS ====
+datasets:
+  dataset_1:
+    name: "tabular_dataset_1"
+    input_dim: 76
+    num_classes: 2
+    train_path: "data/datasets/dataset1_train.csv"
+    test_path: "data/datasets/dataset1_test.csv"
+  
+  dataset_2:
+    name: "tabular_dataset_2"  
+    input_dim: 64
+    num_classes: 3
+    train_path: "data/datasets/dataset2_train.csv"
+    test_path: "data/datasets/dataset2_test.csv"
+  
+  dataset_3:
+    name: "tabular_dataset_3"
+    input_dim: 128
+    num_classes: 2
+    train_path: "data/datasets/dataset3_train.csv"
+    test_path: "data/datasets/dataset3_test.csv"
+  
+  dataset_4:
+    name: "tabular_dataset_4"
+    input_dim: 32
+    num_classes: 4
+    train_path: "data/datasets/dataset4_train.csv"
+    test_path: "data/datasets/dataset4_test.csv"
+
+# ==== SWEEP CONFIGURATIONS ====
+sweeps:
+  # Delta (hit-time threshold) sweep
+  delta_sweep:
+    name: "delta_sensitivity"
+    parameters:
+      training.delta: [0.5, 1.0, 1.5, 2.0]
+      training.w_t_type: ["exp", "reciprocal", "constant"]
+      training.w_t_beta: [0.05, 0.1, 0.2]
+  
+  # Loss weight ablation
+  loss_weight_sweep:
+    name: "loss_weight_ablation"
+    parameters:
+      training.lambda_hit: [0.01, 0.05, 0.1, 0.2]
+      training.lambda_div: [0.001, 0.005, 0.01, 0.05]
+      training.div_type: ["entropy", "jaccard"]
+  
+  # Architecture sweep
+  architecture_sweep:
+    name: "architecture_sensitivity"
+    parameters:
+      model.K: [2, 4, 6, 8]
+      model.T: [4, 6, 8, 12]
+      model.selector.hidden_size: [16, 32, 64]
+      model.backbone.hidden_size: [32, 64, 128]
+  
+  # Ensemble mode comparison
+  ensemble_sweep:
+    name: "ensemble_comparison"
+    parameters:
+      evaluation.ensemble_mode: ["hard", "soft_reforward", "soft_stepmix"]
+      training.delta: [0.5, 1.0, 2.0]
+  
+  # Learning rate sweep
+  optimizer_sweep:
+    name: "optimizer_sensitivity"
+    parameters:
+      training.learning_rate: [5e-5, 1e-4, 2e-4, 5e-4]
+      training.weight_decay: [1e-6, 1e-5, 1e-4]
+      training.scheduler: ["cosine", "step", "linear"]
+
+# ==== ABLATION STUDIES ====
+ablations:
+  # Loss component ablation
+  loss_components:
+    name: "loss_component_ablation"
+    experiments:
+      - name: "cls_only"
+        parameters:
+          training.lambda_hit: 0.0
+          training.lambda_div: 0.0
+      - name: "cls_hit"
+        parameters:
+          training.lambda_hit: 0.1
+          training.lambda_div: 0.0
+      - name: "cls_div"
+        parameters:
+          training.lambda_hit: 0.0
+          training.lambda_div: 0.01
+      - name: "full_loss"
+        parameters:
+          training.lambda_hit: 0.1
+          training.lambda_div: 0.01
+  
+  # Diversity constraint ablation
+  diversity_types:
+    name: "diversity_type_comparison"
+    experiments:
+      - name: "no_diversity"
+        parameters:
+          training.lambda_div: 0.0
+      - name: "entropy_diversity"
+        parameters:
+          training.div_type: "entropy"
+          training.lambda_div: 0.01
+      - name: "jaccard_diversity"
+        parameters:
+          training.div_type: "jaccard"
+          training.lambda_div: 0.01
+
+# ==== BASELINE XAI METHODS ====
+baselines:
+  lime:
+    name: "LIME"
+    enabled: true
+    parameters:
+      num_samples: 1000
+      kernel_width: 0.75
+      discretize_continuous: false
+  
+  shap:
+    name: "SHAP" 
+    enabled: true
+    parameters:
+      explainer_type: "tree"  # tree, kernel, linear
+      num_samples: 100
+  
+  comparison_metrics:
+    - "fidelity"
+    - "stability"  
+    - "comprehensiveness"
+    - "sufficiency"
+
+# ==== VERIFICATION SETTINGS ====
+verification:
+  sufficiency:
+    name: "sufficiency_test"
+    enabled: true
+    parameters:
+      sample_n: 200
+      confidence_threshold: 0.9
+      coalition_size_range: [1, 20]
+  
+  necessity:
+    name: "necessity_test"
+    enabled: true
+    parameters:
+      sample_n: 100  # Smaller due to computational cost
+      max_features_per_coalition: 15
+      performance_drop_threshold: 0.1
+      
+# ==== BENCHMARK CONFIGURATIONS ====  
+benchmark:
+  four_dataset_comparison:
+    name: "4dataset_benchmark"
+    datasets: ["dataset_1", "dataset_2", "dataset_3", "dataset_4"]
+    metrics:
+      - "accuracy"
+      - "f1_score" 
+      - "mean_hit_time"
+      - "mean_coalition_size"
+      - "coalition_diversity"
+    
+    # Statistical testing
+    statistical_tests:
+      - "paired_t_test"
+      - "wilcoxon_signed_rank"
+    
+    significance_level: 0.05
+
+# ==== RESOURCE ALLOCATION ====
+resources:
+  # GPU allocation for sweep experiments
+  gpus: [0, 1, 2, 3]
+  max_parallel_jobs: 4
+  memory_limit_gb: 8
+  
+  # Time limits
+  max_experiment_hours: 12
+  checkpoint_interval_minutes: 30
+
+# ==== QUICK TEST CONFIGURATIONS ====
+quick_test:
+  # Fast development run
+  fast_dev_run:
+    training.max_epochs: 3
+    data.batch_size: 32
+    evaluation.verification.sample_n: 10
+  
+  # Overfit test
+  overfit_test:
+    training.max_epochs: 100
+    data.batch_size: 16
+    # Use only 1-2 batches for overfitting test

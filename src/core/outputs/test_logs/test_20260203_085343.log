@@ -1,0 +1,39 @@
+2026-02-03 08:53:43 | test | INFO | Log file created: outputs/test_logs/test_20260203_085343.log
+2026-02-03 08:53:43 | test | INFO | Testing basic logging functionality
+2026-02-03 08:53:43 | test | WARNING | This is a warning message
+2026-02-03 08:53:43 | test | ERROR | This is an error message
+2026-02-03 08:53:43 | test | INFO | Step 1 | train/accuracy: 0.850000 | train/loss: 0.234000 | train/hit_time: 3.200000 | train/coalition_size: 5
+2026-02-03 08:53:43 | test | INFO | Step 1 | val/val_accuracy: 0.820000 | val/val_loss: 0.298000
+2026-02-03 08:53:43 | test | INFO | ============================================================
+2026-02-03 08:53:43 | test | INFO | MPCE-Net Experiment Information
+2026-02-03 08:53:43 | test | INFO | ============================================================
+2026-02-03 08:53:43 | test | INFO | Experiment Name: test_experiment
+2026-02-03 08:53:43 | test | INFO | Version: 1.0.0
+2026-02-03 08:53:43 | test | INFO | Description: Test logging system
+2026-02-03 08:53:43 | test | INFO | Seed: 42
+2026-02-03 08:53:43 | test | INFO | Device: cpu
+2026-02-03 08:53:43 | test | INFO | Model Configuration:
+2026-02-03 08:53:43 | test | INFO |   Architecture: MPCE-Net
+2026-02-03 08:53:43 | test | INFO |   Perspectives (K): 4
+2026-02-03 08:53:43 | test | INFO |   Steps (T): 8
+2026-02-03 08:53:43 | test | INFO |   Selector: 32h x 5L
+2026-02-03 08:53:43 | test | INFO |   Backbone: 64h x 6L
+2026-02-03 08:53:43 | test | INFO | Training Configuration:
+2026-02-03 08:53:43 | test | INFO |   Learning Rate: 0.0001
+2026-02-03 08:53:43 | test | INFO |   Batch Size: 1024
+2026-02-03 08:53:43 | test | INFO |   Max Epochs: 100
+2026-02-03 08:53:43 | test | INFO |   Optimizer: adamw
+2026-02-03 08:53:43 | test | INFO | Model Information:
+2026-02-03 08:53:43 | test | INFO |   total_parameters: 125000
+2026-02-03 08:53:43 | test | INFO | Configuration saved: outputs/test_logs/test_config.json
+2026-02-03 08:53:43 | test | INFO | ============================================================
+2026-02-03 08:53:43 | test | INFO | Model Architecture Summary:
+2026-02-03 08:53:43 | test | INFO | ----------------------------------------
+2026-02-03 08:53:43 | test | INFO |   MPCENet(
+2026-02-03 08:53:43 | test | INFO |     (selector): Selector(32h x 5L)
+2026-02-03 08:53:43 | test | INFO |     (backbone): Backbone(64h x 6L)  
+2026-02-03 08:53:43 | test | INFO |     (subset_builder): SubsetBuilder(ST-TopK)
+2026-02-03 08:53:43 | test | INFO |   )
+2026-02-03 08:53:43 | test | INFO |   Total parameters: 125,000
+2026-02-03 08:53:43 | test | INFO | ----------------------------------------
+2026-02-03 08:53:43 | test | INFO | Metrics saved: outputs/test_logs/test_metrics_20260203_085343.json

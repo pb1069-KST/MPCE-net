@@ -1,0 +1,95 @@
+# MPCE-Net v1 Base Configuration
+
+experiment:
+  name: "mpce_v1_baseline"
+  version: "1.0.0"
+  description: "MPCE-Net v1 baseline implementation"
+  output_dir: "outputs"
+  seed: 42
+  device: "0"
+
+data:
+  input_dim: 76
+  num_classes: 2
+  train_path: "data/datasets/train.csv"
+  test_path: "data/datasets/test.csv"
+  train_ratio: 0.8
+  test_ratio: 0.2
+  preprocessing:
+    normalization: "minmax"
+    handle_missing: "mean"
+  batch_size: 128
+  num_workers: 4
+  shuffle_train: true
+  pin_memory: true
+
+model:
+  name: "mpce_net"
+  K: 4
+  T: 8
+  selector:
+    hidden_size: 32
+    num_layers: 5
+    dropout: 0.1
+    activation: "gelu"
+    normalization: "layer_norm"
+  backbone:
+    hidden_size: 64
+    num_layers: 6
+    dropout: 0.1
+    activation: "gelu"
+    normalization: "layer_norm"
+  subset_builder:
+    method: "st_topk"
+    n_t_schedule: "linear"
+    tau: 1.0
+
+training:
+  optimizer: "adamw"
+  learning_rate: 1e-4
+  weight_decay: 1e-5
+  scheduler: "cosine"
+  warmup_epochs: 10
+  max_epochs: 200
+  gradient_clip_norm: 1.0
+  delta: 1.0
+  lambda_hit: 0.1
+  lambda_div: 0.01
+  w_t_type: "exp"
+  w_t_beta: 0.1
+  div_type: "jaccard"
+  use_amp: true
+
+evaluation:
+  ensemble_mode: "hard"
+  metrics:
+    - "accuracy"
+    - "f1_score"
+    - "precision"
+    - "recall"
+    - "auroc"
+  track_memory: true
+  track_inference_time: true
+  verification:
+    enabled: true
+    sample_n: 100
+    max_features_per_E: 20
+    sufficiency_threshold: 0.9
+    necessity_flip_threshold: 0.5
+
+logging:
+  level: "INFO"
+  log_to_file: true
+  log_to_console: true
+  log_dir: "outputs/logs"
+  log_every: 10
+  eval_every: 100
+  save_every: 50
+  use_wandb: false
+  use_tensorboard: false
+
+checkpoint:
+  save_best: true
+  save_last: true
+  monitor_metric: "accuracy"
+  monitor_mode: "max"

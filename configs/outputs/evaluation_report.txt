@@ -1,0 +1,18 @@
+============================================================
+MPCE-Net v1 Evaluation Report
+============================================================
+
+📊 Classification Performance:
+  Accuracy: 0.962
+  Confidence: 0.565
+
+⏱️  Hit-time & Coalition Metrics:
+  Mean Hit-time: 1.47
+  Hit Rate: 0.963
+  Mean Coalition Size: 16.9
+
+⚙️  Configuration:
+  Ensemble Mode: soft_reforward
+  Delta Threshold: 1.0
+  Samples Evaluated: 9837
+============================================================

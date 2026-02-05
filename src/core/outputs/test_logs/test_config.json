@@ -1,0 +1,30 @@
+{
+  "experiment": {
+    "name": "test_experiment",
+    "version": "1.0.0",
+    "description": "Test logging system",
+    "seed": 42,
+    "device": "cpu"
+  },
+  "model": {
+    "name": "MPCE-Net",
+    "K": 4,
+    "T": 8,
+    "selector": {
+      "hidden_size": 32,
+      "num_layers": 5
+    },
+    "backbone": {
+      "hidden_size": 64,
+      "num_layers": 6
+    }
+  },
+  "training": {
+    "learning_rate": 0.0001,
+    "optimizer": "adamw",
+    "max_epochs": 100
+  },
+  "data": {
+    "batch_size": 1024
+  }
+}

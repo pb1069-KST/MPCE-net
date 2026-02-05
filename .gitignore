@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# MLflow
+mlruns/
+artifacts/
+
+# Data / Model
+data/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Env
+.env
+.venv/

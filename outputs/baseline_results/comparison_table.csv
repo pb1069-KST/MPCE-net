@@ -1,0 +1,5 @@
+Model,Accuracy,F1-Macro,Confidence,Train Time (s),Inference Time (s),Throughput (samples/s)
+lightgbm,0.9843,0.8977,0.9867,79.20,0.2126,46269.8
+xgboost,0.9837,0.9111,0.9870,98.59,0.0948,103789.6
+catboost,0.9827,0.8836,0.9792,104.17,0.0171,576014.9
+sklearn_gbdt,0.9821,0.8837,0.9895,520.60,0.4109,23938.5

@@ -1,0 +1,17 @@
+# MPCE-Net v1 - configs/experiments.yaml
+# Generated on: 20260203_083806
+
+# === CONFIGURATION PROMPT ===
+# 
+Create experiment-specific configurations.
+Define different experiment types:
+1. datasets: configurations for 4 different datasets
+2. sweeps: parameter ranges for ablation studies  
+3. baselines: XAI method comparison settings
+4. verification: sufficiency/necessity test parameters
+
+Use lists and ranges to support automatic experiment generation.
+Example: delta_values: [0.5, 1.0, 1.5, 2.0]
+
+
+# TODO: Define the configuration based on the prompt above
